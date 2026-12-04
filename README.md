@@ -57,6 +57,7 @@ npm run build
 
 ## Links
 
+- **Portfolio:** [manyababbar.cv](https://manyababbar.cv)
 - **GitHub:** [github.com/manyababbar-ai](https://github.com/manyababbar-ai)
 - **LinkedIn:** [linkedin.com/in/manya-babbar-618478382](https://www.linkedin.com/in/manya-babbar-618478382)
 - **Google Scholar:** [scholar.google.com/citations?user=keYRjfUAAAAJ](https://scholar.google.com/citations?hl=en&user=keYRjfUAAAAJ)
