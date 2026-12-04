@@ -302,7 +302,7 @@ export function AskPage() {
               Select a suggested prompt above or type a specific question below.
             </p>
             <p className="mt-2 text-sm text-ink-secondary leading-relaxed max-w-[60ch]">
-              Responses speak about Manya in the third person, remain under 120 words, and draw exclusively from her documented research, projects, experience, and credentials. Anything outside her profile directs you to contact her directly.
+              Answers are concise and grounded strictly in Manya’s verified research, projects, experience, and credentials. For anything beyond this profile, feel free to reach out directly.
             </p>
           </div>
         ) : (
