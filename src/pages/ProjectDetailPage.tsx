@@ -173,8 +173,9 @@ export function ProjectDetailPage() {
               className="group block rounded-[12px] border border-line bg-surface p-4 hover:border-accent transition-colors"
             >
               <span className="text-xs text-ink-secondary">Previous case study</span>
-              <p className="mt-1 font-serif text-base font-medium text-ink">
-                ← {previous.title}
+              <p className="mt-1 inline-flex items-center gap-1.5 font-serif text-base font-medium text-ink">
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+                {previous.title}
               </p>
             </Link>
           )}
@@ -186,8 +187,9 @@ export function ProjectDetailPage() {
               className="group block rounded-[12px] border border-line bg-surface p-4 hover:border-accent transition-colors"
             >
               <span className="text-xs text-ink-secondary">Next case study</span>
-              <p className="mt-1 font-serif text-base font-medium text-ink">
-                {next.title} →
+              <p className="mt-1 inline-flex items-center gap-1.5 font-serif text-base font-medium text-ink sm:justify-end">
+                {next.title}
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
               </p>
             </Link>
           )}

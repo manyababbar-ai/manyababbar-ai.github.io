@@ -8,7 +8,7 @@ Live site: [manyababbar-ai.github.io](https://manyababbar-ai.github.io)
 
 ## Overview & Research Interests
 
-I combine reproducible deep learning and retrieval experiments with production backend systems, and I am seeking research opportunities—including 2027 Student Researcher roles—with the long-term aim of pursuing a PhD in machine learning.
+I combine reproducible deep learning and retrieval experiments with production backend systems, and I am seeking Summer 2027 AI/ML Research or AI Engineering internships toward a future PhD.
 
 - **Computer Vision** — Medical imaging, hybrid CNN–Vision Transformer architectures, and real-time landmark tracking
 - **Multimodal Learning** — Cross-modal representation learning and attention-based feature fusion
@@ -23,10 +23,10 @@ I combine reproducible deep learning and retrieval experiments with production b
   Hybrid CNN–Vision Transformer with Anatomical Attention Fusion for early Alzheimer's detection on 2D brain MRI slices. Achieved **93.59% accuracy**, **0.970 macro ROC-AUC**, and **0.901 MCC** across 6,400 MRI slices (outperforming 11 baselines). Co-author and oral presenter; accepted for publication by Springer.
 
 - **Lifeline — Emergency Bed Allocation & Dispatch** ([Repository](https://github.com/manyababbar-ai/lifeline_core_project))  
-  Real-time ambulance dispatch system across 50 Tricity hospitals combining **A\*** shortest-path routing, atomic **FastAPI** bed reservations, and a live **Leaflet** dashboard—reducing simulated bed-miss rate from **4.43% to 0.00%** across 3 demand scenarios and 20 discrete-event simulator seeds.
+  Real-time ambulance dispatch system across 50 hospitals combining **A\*** shortest-path search, atomic **FastAPI** bed reservations, and a live **Leaflet** dashboard, reducing the simulated bed-miss rate from **4.43% to 0.00%** across 3 demand scenarios and 20 discrete-event simulator seeds.
 
 - **IntelliView Orchestrator** ([Repository](https://github.com/rajat-wyrm/intelliview-orchestrator))  
-  Multi-service agentic RAG and dense retrieval platform built with **FastAPI**, **CrewAI**, **Celery**, **Redis**, and **Docker**, validated with **Pytest** and **Locust** load testing while leading ~110 interns and resolving 138+ GitHub issues at Uptoskills.
+  Multi-service agentic RAG and dense retrieval platform built with **FastAPI**, **CrewAI**, **Celery**, **Redis**, **PostgreSQL**, and **Docker**, validated with **Pytest** and **Locust** load testing while leading 110+ interns and resolving 138+ GitHub issues at Uptoskills.
 
 ---
 

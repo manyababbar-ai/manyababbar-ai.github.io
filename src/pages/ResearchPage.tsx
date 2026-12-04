@@ -234,9 +234,10 @@ export function ResearchPage() {
         </Link>
         <Link
           to="/ask"
-          className="text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent-hover transition-colors"
         >
-          Ask a question about this paper →
+          Ask a question about this paper
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
     </motion.article>

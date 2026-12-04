@@ -17,7 +17,7 @@ export function ProjectsPage() {
   usePageMeta({
     title: 'Projects — Manya Babbar',
     description:
-      'Engineering and ML case studies by Manya Babbar: IntelliView Orchestrator, Lifeline, Semantic Plagiarism Detector, YuvaHub Matching, Hazardous Asteroid Prediction, and Hand Gesture Snake Game.',
+      'Engineering and ML case studies: IntelliView Orchestrator, Lifeline Emergency Hospital Bed Allocation, Semantic Plagiarism Detector, YuvaHub Matching, Hazardous Asteroid Prediction System, and Hand Gesture-Controlled Snake Game.',
   });
 
   const visibleProjects = filterProjects(portfolioContent.projects, activeFilter);

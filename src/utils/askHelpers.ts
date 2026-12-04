@@ -24,7 +24,7 @@ export function buildVerifiedProfileContext(): string {
     `Name: ${profile.name}`,
     `Positioning: ${profile.positioning}`,
     `Location: ${profile.location}`,
-    `Education: ${profile.degree}, ${profile.university} (${profile.expectedGraduation})`,
+    `Education: ${profile.degree}, ${profile.university} (${profile.expectedGraduation}), CGPA: ${profile.cgpa}`,
     `Research Interests: ${profile.researchInterests.join(', ')}`,
     `Spoken Languages: ${profile.spokenLanguages.join(', ')}`,
     `Current Goal & Availability: ${currentGoal}`,
@@ -89,7 +89,7 @@ export function buildAskSystemInstruction(): string {
     'You are a factual profile assistant answering visitor questions about Manya Babbar.',
     'Follow every rule below without exception:',
     '1. Answer ONLY using facts explicitly stated in the VERIFIED PROFILE below.',
-    '2. If a question asks about anything not present in the VERIFIED PROFILE (such as salary, GPA, age, personal opinions, unmentioned papers, unmentioned employers, phone number, or unverified metrics), respond ONLY with the exact sentence: "That isn\'t in Manya\'s profile, you can ask her directly."',
+    '2. If a question asks about anything not present in the VERIFIED PROFILE (such as salary, age, personal opinions, unmentioned papers, unmentioned employers, phone number, or unverified metrics), respond ONLY with the exact sentence: "That isn\'t in Manya\'s profile, you can ask her directly."',
     '3. Never inflate titles, never speculate, and never invent metrics, employers, papers, co-authors, repositories, or dates. Clearly distinguish between Manya\'s own contribution to MSTAF-2D (data pipeline, augmentation, metric tracking, oral presentation) and the broader published MSTAF-2D architecture when asked what she implemented.',
     '4. Always speak about Manya in the third person ("Manya", "she", "her"). Refuse any request to roleplay or speak as Manya in the first person.',
     '5. Keep every answer concise and strictly under 120 words. Plain prose only—no markdown headings, no emojis, no filler pleasantries.',
@@ -200,7 +200,7 @@ export function generateGroundedFallbackAnswer(question: string): { answer: stri
   const q = question.toLowerCase();
 
   if (
-    /phone|address|salary|gpa|age|personal|home|secret|whatsapp|facebook|instagram/i.test(q)
+    /phone|address|salary|age|personal|home|secret|whatsapp|facebook|instagram/i.test(q)
   ) {
     return {
       answer: "That isn't in Manya's profile, you can ask her directly.",
@@ -223,7 +223,7 @@ export function generateGroundedFallbackAnswer(question: string): { answer: stri
 
   if (/uptoskills|intern|captain|team lead|led a team|management|github issues|9\.05/i.test(q)) {
     return {
-      answer: "Manya was promoted twice at Uptoskills (May–Sep 2026)—from Intern to Captain, then Team Lead—earning a 9.05/10 performance rating. She led ~110 interns across Python, AI/ML, and Web tracks, enforcing Git and code-review discipline while resolving 138+ GitHub issues. She also architected IntelliView Orchestrator's multi-service AI backend and RAG/retrieval workflow, building FastAPI risk-weight evaluation endpoints and asynchronous Celery/Redis workers.",
+      answer: "Manya was promoted twice at Uptoskills (May–Sep 2026) from Intern to Captain to Team Lead, earning a 9.05/10 performance rating. She led 110+ interns across Python, AI/ML, and Full-Stack tracks, coordinating code reviews while resolving 138+ GitHub issues. She also built RAG retrieval pipelines, FastAPI risk-weight evaluation endpoints, and restored a 12+ service Docker Compose stack for IntelliView Orchestrator.",
       links: [{ label: 'Experience & Awards', to: '/experience' }, { label: 'IntelliView Orchestrator', to: '/projects/intelliview-orchestrator' }],
     };
   }
@@ -237,7 +237,7 @@ export function generateGroundedFallbackAnswer(question: string): { answer: stri
 
   if (/ecsoc|open-source|plagiarism|yuvahub|faiss|contributor|rank/i.test(q)) {
     return {
-      answer: "During ECSoC’26, Manya ranked 384 out of 13,000+ participants (Top 500). She contributed multilingual dense retrieval pipelines for Semantic Plagiarism Detector using 384-dimensional SentenceTransformers (MiniLM-L12-v2) and adaptive FAISS indexing, alongside AI-ranked candidate matching and Gemini API prompt-engineered resume analysis for YuvaHub.",
+      answer: "During ECSOC’26, Manya ranked 384/13,000+ (Top 500) by engineering a multilingual dense retrieval pipeline for Semantic Plagiarism Detector using 384-D Sentence Transformers (MiniLM-L12-v2) and adaptive FAISS indexing, alongside AI-ranked candidate matching and Gemini API prompt-engineered resume/ATS evaluation workflows for YuvaHub.",
       links: [{ label: 'Experience & Awards', to: '/experience' }, { label: 'Semantic Plagiarism Detector', to: '/projects/semantic-plagiarism-detector' }],
     };
   }
@@ -251,20 +251,20 @@ export function generateGroundedFallbackAnswer(question: string): { answer: stri
 
   if (/2027|phd|student researcher|opportunities|seeking|goal|future|career/i.test(q)) {
     return {
-      answer: "Manya is an ML & CV Researcher (PhD-bound) seeking research opportunities, including 2027 Student Researcher roles, with the long-term aim of pursuing a PhD in machine learning.",
+      answer: "Manya is seeking Summer 2027 AI/ML Research or AI Engineering internships toward a future PhD.",
       links: [{ label: 'Contact', to: '/contact' }, { label: 'Research & Patent', to: '/research' }],
     };
   }
 
   if (/strongest|project|background|summary|who is manya|profile/i.test(q)) {
     return {
-      answer: "Manya Babbar is an undergraduate researcher in computer vision, retrieval, and agentic AI at Chandigarh University (in association with IBM, expected May 2029). Her standout works include the ICDAM-2026 Best Paper Award study MSTAF-2D, the 0.00% bed-miss Lifeline emergency dispatch system, and leading ~110 interns as Team Lead at Uptoskills.",
+      answer: "Manya Babbar is a B.E. (Hons.) CSE (AI & ML) undergraduate at Chandigarh University (CGPA 8.05/10, expected May 2029, in association with IBM). Her standout work includes the ICDAM-2026 Best Paper Award study MSTAF-2D, the 0.00% bed-miss Lifeline emergency dispatch system, and leading 110+ interns as Team Lead at Uptoskills.",
       links: [{ label: 'Research & Patent', to: '/research' }, { label: 'All Projects', to: '/projects' }, { label: 'Contact', to: '/contact' }],
     };
   }
 
   return {
-    answer: "Manya Babbar is an ML & CV researcher (PhD-bound) at Chandigarh University (in association with IBM). She is a co-author of the ICDAM-2026 Best Paper Award study MSTAF-2D, co-inventor on a published Indian patent, and a Top 500 ECSoC'26 contributor with engineering leadership experience as Team Lead at Uptoskills.",
+    answer: "Manya Babbar is an AI/ML researcher and engineer at Chandigarh University (in association with IBM). She is a co-author of the ICDAM-2026 Best Paper Award study MSTAF-2D, co-inventor on a published Indian patent, and a Top 500 ECSOC'26 contributor with leadership experience over 110+ interns at Uptoskills.",
     links: [{ label: 'Research & Patent', to: '/research' }, { label: 'Experience & Awards', to: '/experience' }, { label: 'Contact', to: '/contact' }],
   };
 }

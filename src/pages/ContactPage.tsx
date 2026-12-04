@@ -364,7 +364,8 @@ export function ContactPage() {
             </div>
             <a
               href={profile.cvUrl}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-md border border-line-strong bg-transparent px-4 py-2 text-sm font-medium text-ink hover:border-accent hover:text-accent transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
             >
               <Download className="h-4 w-4" aria-hidden="true" />

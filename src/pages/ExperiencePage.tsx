@@ -13,7 +13,7 @@ export function ExperiencePage() {
   usePageMeta({
     title: 'Experience, Leadership & Awards — Manya Babbar',
     description:
-      'Chronological experience of Manya Babbar: Uptoskills Team Lead (~110 interns), ECSoC’26 Top 500 contributor, MSTAF-2D Research Team co-author and presenter, Appen AI Evaluator, certifications, and awards.',
+      'Chronological experience of Manya Babbar: Uptoskills Team Lead (110+ interns), ECSOC’26 Top 500 contributor, MSTAF-2D Research Team co-author and presenter, Appen AI Trainer & Evaluator, certifications, and awards.',
   });
 
   return (
@@ -178,7 +178,10 @@ export function ExperiencePage() {
             </span>
           </div>
           <p className="mt-1 text-sm text-ink-secondary">
-            Chandigarh University · In association with IBM · Research interests: {profile.researchInterests.join(', ')}
+            Chandigarh University, Punjab · In association with IBM · CGPA: {profile.cgpa}
+          </p>
+          <p className="mt-2 text-xs text-ink-secondary leading-relaxed">
+            Relevant Coursework: {profile.relevantCoursework}
           </p>
         </div>
 

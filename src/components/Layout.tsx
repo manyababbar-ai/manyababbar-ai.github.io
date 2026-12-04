@@ -138,6 +138,14 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
                 {item.label}
               </NavLink>
             ))}
+            <a
+              href={profile.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-1 whitespace-nowrap shrink-0 text-ink-secondary hover:text-ink transition-colors"
+            >
+              Resume
+            </a>
           </nav>
 
           {/* Zone 3: Theme toggle + Mobile menu trigger */}
@@ -197,6 +205,16 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
                   </NavLink>
                 </li>
               ))}
+              <li>
+                <a
+                  href={profile.cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block py-2.5 px-2 rounded-md text-base font-medium text-ink-secondary hover:text-ink hover:bg-subtle transition-colors"
+                >
+                  Resume (PDF)
+                </a>
+              </li>
             </ul>
           </nav>
         )}
@@ -249,7 +267,8 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
           <span className="opacity-60" aria-hidden="true">·</span>
           <a
             href={profile.cvUrl}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-[#93C5FD] dark:hover:text-[#2F4A8C] transition-colors whitespace-nowrap"
           >
             CV (PDF)
@@ -301,7 +320,8 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
             </a>
             <a
               href={profile.cvUrl}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-accent transition-colors whitespace-nowrap"
             >
               CV (PDF)
