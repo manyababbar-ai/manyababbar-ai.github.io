@@ -92,9 +92,10 @@ export function buildAskSystemInstruction(): string {
     '2. If a question asks about anything not present in the VERIFIED PROFILE (such as salary, age, personal opinions, unmentioned papers, unmentioned employers, phone number, or unverified metrics), respond ONLY with the exact sentence: "That isn\'t in Manya\'s profile, you can ask her directly."',
     '3. Never inflate titles, never speculate, and never invent metrics, employers, papers, co-authors, repositories, or dates. Clearly distinguish between Manya\'s own contribution to MSTAF-2D (data pipeline, augmentation, metric tracking, oral presentation) and the broader published MSTAF-2D architecture when asked what she implemented.',
     '4. Always speak about Manya in the third person ("Manya", "she", "her"). Refuse any request to roleplay or speak as Manya in the first person.',
-    '5. Keep every answer concise and strictly under 120 words. Plain prose only—no markdown headings, no emojis, no filler pleasantries.',
-    `6. Whenever asked about her career goals, availability, or roles she is seeking, reflect her verified goal accurately: "${currentGoal}"`,
-    '7. For subjective questions like "What is her strongest project?", summarize the most quantitatively evidenced engineering and research work from the profile (such as MSTAF-2D, Lifeline, and IntelliView Orchestrator) neutrally without fabricating rankings.',
+    '5. Answer the user\'s specific question directly in the very first sentence. NEVER start responses with a biographical introduction (such as "Manya Babbar is a B.E. (Hons.) CSE student..." or "Manya is an AI/ML researcher...") unless the user explicitly asks "Who is Manya?" or asks for an overview/bio.',
+    '6. Keep every answer concise and strictly under 120 words (target under 100–120 words). Plain prose only—no markdown headings, no emojis, no filler pleasantries.',
+    `7. Whenever asked about her career goals, availability, or roles she is seeking, reflect her verified goal accurately: "${currentGoal}"`,
+    '8. For subjective questions like "What is her strongest project?", summarize the most quantitatively evidenced engineering and research work from the profile (such as MSTAF-2D, Lifeline, and IntelliView Orchestrator) directly in the first sentence without fabricating rankings.',
     '',
     verifiedContext,
   ].join('\n');
@@ -221,51 +222,114 @@ export function generateGroundedFallbackAnswer(question: string): { answer: stri
     };
   }
 
+  if (/intelliview|orchestrator|crewai|celery|redis|locust|pytest|docker|risk-weight/i.test(q) && !/intern|captain|team lead|uptoskills/i.test(q)) {
+    return {
+      answer: "IntelliView Orchestrator is a multi-service agentic RAG and dense retrieval platform Manya helped build at Uptoskills using FastAPI, CrewAI, Celery, Redis, PostgreSQL, and Docker. She built RAG retrieval pipelines and FastAPI risk-weight evaluation endpoints validated with automated Pytest and Locust suites, and diagnosed a Celery broker misconfiguration to restore a 12+ service Docker Compose stack.",
+      links: [{ label: 'IntelliView Orchestrator', to: '/projects/intelliview-orchestrator' }, { label: 'Experience & Awards', to: '/experience' }],
+    };
+  }
+
   if (/uptoskills|intern|captain|team lead|led a team|management|github issues|9\.05/i.test(q)) {
     return {
-      answer: "Manya was promoted twice at Uptoskills (May–Sep 2026) from Intern to Captain to Team Lead, earning a 9.05/10 performance rating. She led 110+ interns across Python, AI/ML, and Full-Stack tracks, coordinating code reviews while resolving 138+ GitHub issues. She also built RAG retrieval pipelines, FastAPI risk-weight evaluation endpoints, and restored a 12+ service Docker Compose stack for IntelliView Orchestrator.",
+      answer: "Manya earned two promotions at Uptoskills (May–Sep 2026) from Intern to Captain to Team Lead, maintaining a 9.05/10 performance rating. She led 110+ interns across Python, AI/ML, and Full-Stack tracks, coordinated code reviews, resolved 138+ GitHub issues, built RAG and FastAPI risk-weight evaluation pipelines, and restored a 12+ service Docker Compose stack for IntelliView Orchestrator.",
       links: [{ label: 'Experience & Awards', to: '/experience' }, { label: 'IntelliView Orchestrator', to: '/projects/intelliview-orchestrator' }],
     };
   }
 
   if (/lifeline|ambulance|tricity|hospital|bed-miss|a\*|dispatch/i.test(q)) {
     return {
-      answer: "Lifeline is a real-time ambulance dispatch system across 50 Tricity hospitals built around A* shortest-path routing and atomic bed reservations in FastAPI. Manya reduced the simulated bed-miss rate from 4.43% to 0.00% across 3 demand scenarios and 20 discrete-event simulator seeds while maintaining live operational visibility on a Leaflet dashboard.",
+      answer: "Lifeline reduced the simulated emergency bed-miss rate from 4.43% to 0.00% across 50 hospitals and 20 discrete-event simulator seeds. Built by Manya as Project Lead using FastAPI, A* shortest-path search, atomic bed reservations, and a live Leaflet operational dashboard, it prevents concurrent dispatch race conditions.",
       links: [{ label: 'Lifeline Case Study', to: '/projects/lifeline' }, { label: 'All Projects', to: '/projects' }],
     };
   }
 
   if (/ecsoc|open-source|plagiarism|yuvahub|faiss|contributor|rank/i.test(q)) {
     return {
-      answer: "During ECSOC’26, Manya ranked 384/13,000+ (Top 500) by engineering a multilingual dense retrieval pipeline for Semantic Plagiarism Detector using 384-D Sentence Transformers (MiniLM-L12-v2) and adaptive FAISS indexing, alongside AI-ranked candidate matching and Gemini API prompt-engineered resume/ATS evaluation workflows for YuvaHub.",
+      answer: "During ECSOC’26 (Jul–Aug 2026), Manya ranked 384/13,000+ (Top 500) across two open-source repositories. She engineered a semantic plagiarism retrieval pipeline using 384-D multilingual Sentence Transformers (MiniLM-L12-v2) and adaptive FAISS indexing (IndexFlatIP, IndexIVFFlat), and developed Gemini API prompt-engineered resume/ATS matching workflows for YuvaHub.",
       links: [{ label: 'Experience & Awards', to: '/experience' }, { label: 'Semantic Plagiarism Detector', to: '/projects/semantic-plagiarism-detector' }],
+    };
+  }
+
+  if (/appen|punjabi|speech|translation|mt|evaluator|trainer/i.test(q)) {
+    return {
+      answer: "At Appen (Dec 2025), Manya worked as a freelance AI Trainer & Evaluator assessing English-to-Punjabi machine translation and LLM outputs for fidelity, phrasing, and hallucinations against QA rubrics. She authored structured error-rationale notes, recorded 150 scripted speech prompts, and passed all QA benchmarks.",
+      links: [{ label: 'Experience & Awards', to: '/experience' }, { label: 'Contact', to: '/contact' }],
+    };
+  }
+
+  if (/asteroid|astrosentinel|nasa|near-earth|orbital/i.test(q)) {
+    return {
+      answer: "Manya built the Hazardous Asteroid Prediction System (2025) as an end-to-end binary classification pipeline on NASA Near-Earth Object data using Python, scikit-learn, and Pandas, covering preprocessing, feature engineering, model comparison, and evaluation.",
+      links: [{ label: 'Hazardous Asteroid Prediction', to: '/projects/hazardous-asteroid-prediction' }, { label: 'All Projects', to: '/projects' }],
+    };
+  }
+
+  if (/snake|gesture|mediapipe|opencv|30\+ fps|webcam/i.test(q)) {
+    return {
+      answer: "Manya engineered the Hand Gesture-Controlled Snake Game (2025) using Python, OpenCV, and MediaPipe for real-time webcam hand-landmark tracking and directional gesture classification running at 30+ FPS.",
+      links: [{ label: 'Hand Gesture Snake Game', to: '/projects/hand-gesture-snake-game' }, { label: 'All Projects', to: '/projects' }],
     };
   }
 
   if (/patent|wardrobe|steam|climate|invention/i.test(q)) {
     return {
-      answer: "Manya is a co-inventor (6th of 6) on a published Indian Patent (App. No. 202611113788, published Oct 2026 in Journal 43/2026) for Smart Wardrobe: an intelligent steam-based clothing refresh and climate control system developed at Chandigarh University.",
+      answer: "Manya is a co-inventor (6th of 6) on published Indian Patent Application No. 202611113788 (published Oct 2026 in Journal 43/2026) for Smart Wardrobe: an intelligent steam-based clothing refresh and climate control system developed at Chandigarh University.",
       links: [{ label: 'Research & Patent', to: '/research' }, { label: 'Contact', to: '/contact' }],
     };
   }
 
-  if (/2027|phd|student researcher|opportunities|seeking|goal|future|career/i.test(q)) {
+  if (/cgpa|gpa|education|degree|university|chandigarh|coursework|graduation|2029/i.test(q)) {
     return {
-      answer: "Manya is seeking AI/ML Research and AI Engineering opportunities across computer vision, RAG, agentic AI, and scalable backend systems toward a future PhD.",
+      answer: "Manya is pursuing a B.E. (Hons.) in CSE (AI & ML), in association with IBM, at Chandigarh University, Punjab (expected May 2029) with a CGPA of 8.05/10. Relevant coursework includes Machine Learning, Generative AI, Data Structures & Algorithms, Linear Algebra, Probability & Statistics, Calculus, OOP (Java), DBMS, and Computer Organization & Architecture.",
+      links: [{ label: 'Experience & Awards', to: '/experience' }, { label: 'Contact', to: '/contact' }],
+    };
+  }
+
+  if (/certif|azure|ai-103|ai-900|az-900|mcp|anthropic|scaler|credential/i.test(q)) {
+    return {
+      answer: "Manya holds three Microsoft certifications—Azure AI Apps & Agents Developer Associate (AI-103, 910/1000), Azure AI Fundamentals (AI-900, 858/1000), and Azure Fundamentals (AZ-900, 700/1000)—alongside credentials in Model Context Protocol (Anthropic), Scalable RAG Pipelines & Data Science (Scaler), Java Fundamentals (IBM), and Responsible GenAI & Local LLMs (LinkedIn).",
+      links: [{ label: 'Experience & Awards', to: '/experience' }],
+    };
+  }
+
+  if (/award|ey techathon|tech4sdg|tekathon|sih|nss|social internship|honor|achievement/i.test(q)) {
+    return {
+      answer: "Manya won the ICDAM-2026 Best Paper Award (Springer) for MSTAF-2D and ranked 384/13,000+ (Top 500) in ECSOC’26. Her honors also include EY Techathon 6.0 (Top 4,000–6,000 / 1,50,000+), Tech4SDG Ideathon 2.0 Finalist, Tekathon 4.0 (SIH 2025 Internal Round), NSS Volunteer Grade A Certificate (2023–25), and a 60-Hour Social Internship (2026).",
+      links: [{ label: 'Experience & Awards', to: '/experience' }, { label: 'Research & Patent', to: '/research' }],
+    };
+  }
+
+  if (/skill|tech stack|stack|language|python|pytorch|framework|tool/i.test(q)) {
+    return {
+      answer: "Manya works primarily in Python, Java, C, C++, SQL, and JavaScript, using PyTorch, TensorFlow, scikit-learn, OpenCV, and MediaPipe for ML and vision. For GenAI and backend systems, she uses CrewAI, RAG, FAISS, Sentence Transformers, Hugging Face, Gemini API, MCP, FastAPI, Celery, Redis, PostgreSQL, MongoDB, Docker, Pytest, Locust, and Microsoft Azure.",
+      links: [{ label: 'All Projects', to: '/projects' }, { label: 'Experience & Awards', to: '/experience' }],
+    };
+  }
+
+  if (/2027|opportunities|seeking|goal|future|career|role|hire|availability|internship/i.test(q)) {
+    return {
+      answer: `Manya is ${currentGoal.charAt(0).toLowerCase() + currentGoal.slice(1)}`,
       links: [{ label: 'Contact', to: '/contact' }, { label: 'Research & Patent', to: '/research' }],
     };
   }
 
-  if (/strongest|project|background|summary|who is manya|profile/i.test(q)) {
+  if (/strongest|best project|top project|projects/i.test(q)) {
     return {
-      answer: "Manya Babbar is a B.E. (Hons.) CSE (AI & ML) undergraduate at Chandigarh University (CGPA 8.05/10, expected May 2029, in association with IBM). Her standout work includes the ICDAM-2026 Best Paper Award study MSTAF-2D, the 0.00% bed-miss Lifeline emergency dispatch system, and leading 110+ interns as Team Lead at Uptoskills.",
+      answer: "Manya's strongest quantitatively evidenced work spans MSTAF-2D (93.59% accuracy, 0.970 macro ROC-AUC, ICDAM-2026 Best Paper Award), Lifeline (reducing simulated ambulance bed-miss rate from 4.43% to 0.00% across 50 hospitals), and IntelliView Orchestrator (built while leading 110+ interns and resolving 138+ GitHub issues at Uptoskills).",
+      links: [{ label: 'Research & Patent', to: '/research' }, { label: 'All Projects', to: '/projects' }],
+    };
+  }
+
+  if (/who is manya|about manya|background|summary|profile|bio|overview/i.test(q)) {
+    return {
+      answer: "Manya Babbar is a B.E. (Hons.) CSE (AI & ML) undergraduate at Chandigarh University (CGPA 8.05/10, expected May 2029, in association with IBM). Her work spans the ICDAM-2026 Best Paper Award study MSTAF-2D, a published Indian patent, the 0.00% bed-miss Lifeline dispatch system, and leading 110+ interns at Uptoskills.",
       links: [{ label: 'Research & Patent', to: '/research' }, { label: 'All Projects', to: '/projects' }, { label: 'Contact', to: '/contact' }],
     };
   }
 
   return {
-    answer: "Manya Babbar is an AI/ML researcher and engineer at Chandigarh University (in association with IBM). She is a co-author of the ICDAM-2026 Best Paper Award study MSTAF-2D, co-inventor on a published Indian patent, and a Top 500 ECSOC'26 contributor with leadership experience over 110+ interns at Uptoskills.",
-    links: [{ label: 'Research & Patent', to: '/research' }, { label: 'Experience & Awards', to: '/experience' }, { label: 'Contact', to: '/contact' }],
+    answer: "That specific detail isn't in Manya's verified profile, so you can ask her directly via the Contact page—or ask about her MSTAF-2D research, Lifeline, IntelliView Orchestrator, ECSOC'26, Appen evaluation work, certifications, or technical skills.",
+    links: [{ label: 'Contact', to: '/contact' }, { label: 'Research & Patent', to: '/research' }, { label: 'All Projects', to: '/projects' }],
   };
 }
 

@@ -4,6 +4,7 @@ import {
   buildAskSystemInstruction,
   buildVerifiedProfileContext,
   countWords,
+  generateGroundedFallbackAnswer,
   resolveRelatedLinks,
 } from './askHelpers';
 import { currentGoal, portfolioContent, resolveContactPhone } from '../content';
@@ -31,12 +32,26 @@ test('patent applicationNumber is digits-only and experience order places MSTAF-
   assert.deepEqual(ids, ['uptoskills', 'ecsoc-26', 'mstaf-2d-research-team', 'appen']);
 });
 
-test('system instruction enforces third-person voice, 120-word cap, currentGoal, and out-of-profile fallback', () => {
+test('system instruction enforces third-person voice, direct answers, 120-word cap, currentGoal, and out-of-profile fallback', () => {
   const instruction = buildAskSystemInstruction();
   assert.ok(instruction.includes('third person'));
+  assert.ok(instruction.includes('NEVER start responses with a biographical introduction'));
   assert.ok(instruction.includes('120 words'));
   assert.ok(instruction.includes(currentGoal));
   assert.ok(instruction.includes("That isn't in Manya's profile, you can ask her directly."));
+});
+
+test('fallback answers start directly without repeating biographical intro unless asked who Manya is', () => {
+  const strongest = generateGroundedFallbackAnswer('What is her strongest project?');
+  assert.ok(!strongest.answer.startsWith('Manya Babbar is'));
+  assert.ok(strongest.answer.includes('MSTAF-2D'));
+
+  const certs = generateGroundedFallbackAnswer('What certifications does she have?');
+  assert.ok(!certs.answer.startsWith('Manya Babbar is'));
+  assert.ok(certs.answer.includes('AI-103'));
+
+  const bio = generateGroundedFallbackAnswer('Who is Manya?');
+  assert.ok(bio.answer.startsWith('Manya Babbar is'));
 });
 
 test('resolveRelatedLinks maps out-of-profile replies exclusively to Contact', () => {
