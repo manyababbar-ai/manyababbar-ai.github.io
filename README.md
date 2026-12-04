@@ -2,7 +2,7 @@
 
 Personal portfolio website for **Manya Babbar**, a B.E. (Hons.) CSE — AI & ML undergraduate researcher at **Chandigarh University** (in association with IBM, expected May 2029).
 
-Live site: [manyababbar-ai.github.io](https://manyababbar-ai.github.io)
+Live site: [manyababbar.cv](https://manyababbar.cv)
 
 ---
 
