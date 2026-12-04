@@ -124,7 +124,7 @@ export function ContactPage() {
             </h2>
           </div>
           <p className="mt-1 text-sm text-ink-secondary">
-            Send a direct note for research collaborations, PhD discussions, or recruiter inquiries. Opens your mail client instantly with a pre-filled draft.
+            Send a direct note for AI/ML research collaborations, AI engineering roles, or recruiter inquiries. Opens your mail client instantly with a pre-filled draft.
           </p>
 
           {submitted ? (
@@ -230,7 +230,7 @@ export function ContactPage() {
                   rows={4}
                   value={senderMessage}
                   onChange={(e) => setSenderMessage(e.target.value)}
-                  placeholder="Inquiry regarding PhD opportunities, research collaboration, or project discussion..."
+                  placeholder="Inquiry regarding AI/ML research, AI engineering opportunities, or project collaboration..."
                   className="w-full rounded-md border border-line bg-background px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-secondary/50 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent resize-y"
                 />
               </div>

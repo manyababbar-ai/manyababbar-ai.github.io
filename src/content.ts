@@ -5,9 +5,9 @@
  */
 
 export const currentGoal =
-  'Seeking Summer 2027 AI/ML Research or AI Engineering internships toward a future PhD.';
+  'Seeking AI/ML Research and AI Engineering opportunities across computer vision, RAG, agentic AI, and scalable backend systems toward a future PhD.';
 
-export const currentGoalFooter = 'ML & CV Researcher · PhD-bound';
+export const currentGoalFooter = 'AI/ML Researcher & AI Engineer';
 
 export interface KeyStat {
   value: string;

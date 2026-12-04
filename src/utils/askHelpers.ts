@@ -251,7 +251,7 @@ export function generateGroundedFallbackAnswer(question: string): { answer: stri
 
   if (/2027|phd|student researcher|opportunities|seeking|goal|future|career/i.test(q)) {
     return {
-      answer: "Manya is seeking Summer 2027 AI/ML Research or AI Engineering internships toward a future PhD.",
+      answer: "Manya is seeking AI/ML Research and AI Engineering opportunities across computer vision, RAG, agentic AI, and scalable backend systems toward a future PhD.",
       links: [{ label: 'Contact', to: '/contact' }, { label: 'Research & Patent', to: '/research' }],
     };
   }

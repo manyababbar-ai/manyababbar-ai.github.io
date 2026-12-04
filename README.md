@@ -8,7 +8,7 @@ Live site: [manyababbar-ai.github.io](https://manyababbar-ai.github.io)
 
 ## Overview & Research Interests
 
-I combine reproducible deep learning and retrieval experiments with production backend systems, and I am seeking Summer 2027 AI/ML Research or AI Engineering internships toward a future PhD.
+I combine reproducible deep learning and retrieval experiments with production backend systems, seeking AI/ML Research and AI Engineering opportunities across computer vision, RAG, agentic AI, and scalable backend systems toward a future PhD.
 
 - **Computer Vision** — Medical imaging, hybrid CNN–Vision Transformer architectures, and real-time landmark tracking
 - **Multimodal Learning** — Cross-modal representation learning and attention-based feature fusion
